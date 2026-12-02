@@ -91,6 +91,32 @@ const sampleNotes = {
  'zh-CN': '这些数字只是示例，并非实时测量。',
  sv: 'Siffrorna är exempel. De visar inga mätningar i realtid.'
 };
+const audienceAndFallCopy = {
+ en: {
+  heroAudience: 'It is made for children, adolescents, older people, and neurodivergent people.',
+  aboutAudience: 'MOND is a digital pet. It is made for children, adolescents, older people, and neurodivergent people. It offers a little everyday care, in the spirit of human care and social health.',
+  fallTitle: 'A fall-awareness concept',
+  fallSensor: 'The MOND chip can use an accelerometer. That is a sensor that can notice changes in movement, such as a sudden jolt.',
+  fallSupport: 'For older people, this could support a fall-awareness feature.',
+  fallLimits: 'This is a concept. It cannot diagnose a condition. It cannot promise to prevent every fall.',
+ },
+ 'zh-CN': {
+  heroAudience: '它为儿童、青少年、老人和神经多样性人群而设计。',
+  aboutAudience: 'MOND 是一只数字宠物。它为儿童、青少年、老人和神经多样性人群而设计。它想成为日常里一点温和的关怀，也带一点社会健康的心意。',
+  fallTitle: '防摔关怀概念',
+  fallSensor: 'MOND 芯片可以使用加速度传感器。它能感知动作的变化，例如突然的晃动。',
+  fallSupport: '对老人来说，这有望成为一项防摔关怀功能。',
+  fallLimits: '目前这还是一个概念。它不能诊断疾病，也不能保证避免每一次跌倒。',
+ },
+ sv: {
+  heroAudience: 'Det är gjort för barn, ungdomar, äldre och neurodivergenta personer.',
+  aboutAudience: 'MOND är ett digitalt husdjur. Det är gjort för barn, ungdomar, äldre och neurodivergenta personer. Det ger lite omtanke i vardagen, i en anda av mänsklig omsorg och folkhälsa.',
+  fallTitle: 'Ett koncept för att uppmärksamma fall',
+  fallSensor: 'MOND-chippet kan använda en accelerometer. Det är en sensor som kan känna av förändringar i rörelse, till exempel ett plötsligt ryck.',
+  fallSupport: 'För äldre skulle det kunna bli en funktion som uppmärksammar möjliga fall.',
+  fallLimits: 'Det här är ett koncept. Det kan inte ställa diagnos. Det kan inte lova att förhindra varje fall.',
+ },
+};
 const caseLink = document.querySelector('.case-jump');
 assert.equal(caseLink.getAttribute('href'), '#charging-case');
 assert.match(caseSection.querySelector('.case-figure img').src, /bunny-display-hero-v2\.webp$/);
@@ -107,6 +133,9 @@ for (const language of ['zh-CN', 'sv', 'en']) {
  assert.equal(document.querySelector('nav [aria-current=page]').dataset.view, 'home');
  assert.deepEqual([...caseSection.querySelectorAll('.case-states li > span')].map(node => node.textContent), stateLabels[language]);
  assert.equal(caseSection.querySelector('[data-case-text=sampleNote]').textContent, sampleNotes[language]);
+ for (const [key, expected] of Object.entries(audienceAndFallCopy[language])) {
+  assert.equal(document.querySelector(`[data-case-text="${key}"]`).textContent, expected, `${language} ${key}`);
+ }
  bunnyAlts.add(caseSection.querySelector('.case-figure img').alt);
  await navigate('settings');
 }

@@ -1,5 +1,11 @@
 const caseCopy = {
   'zh-CN': {
+    heroAudience: '它为儿童、青少年、老人和神经多样性人群而设计。',
+    aboutAudience: 'MOND 是一只数字宠物。它为儿童、青少年、老人和神经多样性人群而设计。它想成为日常里一点温和的关怀，也带一点社会健康的心意。',
+    fallTitle: '防摔关怀概念',
+    fallSensor: 'MOND 芯片可以使用加速度传感器。它能感知动作的变化，例如突然的晃动。',
+    fallSupport: '对老人来说，这有望成为一项防摔关怀功能。',
+    fallLimits: '目前这还是一个概念。它不能诊断疾病，也不能保证避免每一次跌倒。',
     jump: '了解充电盒',
     title: '梦中栖居充电盒 · Dream Habitats',
     desk: '给 MOND 传感器一个小小的家。充电盒可以放在桌上，有个人款和共享款。',
@@ -22,6 +28,12 @@ const caseCopy = {
     family: '九款动物充电盒的概念图，每款都有个人款和共享款。'
   },
   sv: {
+    heroAudience: 'Det är gjort för barn, ungdomar, äldre och neurodivergenta personer.',
+    aboutAudience: 'MOND är ett digitalt husdjur. Det är gjort för barn, ungdomar, äldre och neurodivergenta personer. Det ger lite omtanke i vardagen, i en anda av mänsklig omsorg och folkhälsa.',
+    fallTitle: 'Ett koncept för att uppmärksamma fall',
+    fallSensor: 'MOND-chippet kan använda en accelerometer. Det är en sensor som kan känna av förändringar i rörelse, till exempel ett plötsligt ryck.',
+    fallSupport: 'För äldre skulle det kunna bli en funktion som uppmärksammar möjliga fall.',
+    fallLimits: 'Det här är ett koncept. Det kan inte ställa diagnos. Det kan inte lova att förhindra varje fall.',
     jump: 'Se laddningsetuiet',
     title: 'Dream Habitats laddningsetui',
     desk: 'Ett litet hem för din MOND-sensor. Etuiet får plats på skrivbordet och finns i en personlig och en gemensam storlek.',

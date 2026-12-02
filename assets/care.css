@@ -135,6 +135,8 @@ dialog p {
 .case-states li:nth-child(3) { background: #eae5ee; }
 .case-states strong { display: block; font-size: 16px; }
 
+.case-fall { margin-top: 20px; }
+
 .case-limits {
   margin-top: 20px;
   padding: 14px 16px;
