@@ -1,3 +1,13 @@
+# MOND care preview
+
+A separate MOND preview: a gentle digital companion, easier reading, and the Dream Habitats charging case concept.
+
+This is not the live Night site. The Night preview remains at https://diamondcao1996.github.io/mond-night-preview/
+
+Charging-case numbers on the site are sample UI, not live measurements. The case is a concept; electronics and internal fit are still pending. MOND cannot diagnose a condition or replace therapy or a health exam.
+
+---
+
 # MOND phone preview
 
 Built MOND 0.3.0 interface. Safari supports sample sessions, local notes and preferences, companion themes, and manual music. Native Bluetooth sensor recording requires the native app.

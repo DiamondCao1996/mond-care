@@ -53,3 +53,15 @@ body:has(#night-view:not([hidden])) #source-badge{display:none}
 #night-view .night-comparison table{font-size:11px}
 #night-view .night-comparison th:first-child{width:46%}
 @media(max-width:740px){.night-teaser{padding:22px}}
+
+/* The pet caption is a link to the companion section. */
+.pet-scene a.pet-caption {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 28px;
+  padding-inline: 8px;
+  color: var(--green);
+  font-size: 13px;
+  letter-spacing: normal;
+}

@@ -2,9 +2,9 @@ import {revealView} from './engine/routes.js?v=09e7679b548494dc31f64430cf673c474
 // Move the original nodes, never copy or rebuild controls with attached listeners.
 export function moveControl(node,host){if(node&&host&&node.parentNode!==host)host.append(node);}
 const words={
- zh:['首页','陪伴与关怀','设置','按自己的节奏，有需要时再靠近一点。','连接、偏好与自己的起点，都放在这里。','设备与偏好','进阶 · 数据、导入导出与科学说明','← 返回设置','回到首页','此刻想聊聊自己的感受？','记录感受','打开工具箱'],
- en:['Home','Care & companion','Settings','At your pace. A little company when you need it.','Connection, preferences and your own starting point, together here.','Device & preferences','Advanced · Data, import / export & science','← Back to settings','Back home','How is this moment feeling?','Log a feeling','Open Toolbox'],
- sv:['Hem','Omsorg & sällskap','Inställningar','I din takt. Lite sällskap när du behöver det.','Anslutning, inställningar och din egen utgångspunkt finns här.','Enhet & inställningar','Avancerat · Data, import / export & vetenskap','← Till inställningar','Till startsidan','Hur känns den här stunden?','Logga en känsla','Öppna verktygslådan']
+ zh:['首页','陪伴与关怀','设置','按现在的感受试一个小建议，或在工具箱里选个练习。你也可以看看附近的自然地点和夜晚预测示例。','连接、偏好与自己的起点，都放在这里。','设备与偏好','进阶 · 数据、导入导出与科学说明','← 返回设置','回到首页','此刻想聊聊自己的感受？','记录感受','打开工具箱'],
+ en:['Home','Care & companion','Settings','Try a suggestion that fits how you feel. Or pick an exercise from the Toolbox. You can also find a spot in nearby nature or see a sample night forecast.','Connection, preferences and your own starting point, together here.','Device & preferences','Advanced · Data, import / export & science','← Back to settings','Back home','How is this moment feeling?','Log a feeling','Open Toolbox'],
+ sv:['Hem','Omsorg & sällskap','Inställningar','Prova ett förslag som passar dig just nu. Du kan också välja en övning i verktygslådan, hitta en plats i närnaturen eller se ett exempel på en nattprognos.','Anslutning, inställningar och din egen utgångspunkt finns här.','Enhet & inställningar','Avancerat · Data, import / export & vetenskap','← Till inställningar','Till startsidan','Hur känns den här stunden?','Logga en känsla','Öppna verktygslådan']
 };
 let previousHash;
 const homeSlots=new WeakMap();
@@ -39,5 +39,16 @@ export function refineDestinations(lang,view,raw){
  const advanced=['factors','factors-view','advanced'].includes(raw);$('factors-view').hidden=!advanced;settings.hidden=advanced;
  if(advanced){let back=$('settings-return');if(!back){back=document.createElement('a');back.id='settings-return';back.className='tool-return';back.href='#settings';$('settings-intro').append(back);}back.textContent=t[7];}
  if(view==='settings'){$('page-title').textContent=t[2];$('section-kicker').textContent='MOND';}
- if(previousHash!==location.hash){previousHash=location.hash;const careAlias=['companion','companion-view','care','care-view'].includes(raw);const target=careAlias?$('home-care'):$('main');target?.focus({preventScroll:true});if(careAlias)target?.scrollIntoView?.({block:'nearest',behavior:'auto'});if(raw==='baseline')$('open-baseline')?.focus({preventScroll:true});if(['device','devices','device-view','preferences'].includes(raw))$(`settings-${raw==='preferences'?'preferences':'device'}`)?.scrollIntoView?.({block:'start'});}
+ if(previousHash!==location.hash){
+  previousHash=location.hash;
+  const section = raw === 'charging-case' ? $('charging-case') :
+   ['companion','companion-view','care','care-view'].includes(raw) ? $('home-care') : null;
+  const target = section ?? $('main');
+  target?.focus({preventScroll:true});
+  section?.scrollIntoView?.({block: raw === 'charging-case' ? 'start' : 'nearest', behavior:'instant'});
+  if(raw==='baseline')$('open-baseline')?.focus({preventScroll:true});
+  if(['device','devices','device-view','preferences'].includes(raw))$(
+   `settings-${raw==='preferences'?'preferences':'device'}`
+  )?.scrollIntoView?.({block:'start'});
+ }
 }

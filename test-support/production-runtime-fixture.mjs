@@ -38,6 +38,17 @@ for(const selector of ['#baseline-dialog','.support-settings','.animal-picker'])
 const baseline=$('open-baseline'),connect=$('companion-connect'),quiet=$('quiet-mobile'),preference=document.querySelector('.support-settings input');
 assert.ok(baseline&&connect&&preference);assert.equal(typeof baseline.onclick,'function');assert.equal(typeof connect.onclick,'function');assert.equal(typeof preference.onchange,'function');
 const home=$('home-view').innerHTML;
+const careCopy={
+ en:['A little pet that cares for you.','Meet Momo','A little room for your day','A little company for everyday life'],
+ 'zh-CN':['一只小小的宠物， 陪你照顾自己。','认识Momo','给今天留一点空间','日常生活里的一点陪伴'],
+ sv:['Ett litet djur som bryr sig om dig.','Möt Momo','Lite utrymme för din dag','Lite sällskap i vardagen']
+};
+function checkCareCopy(language){
+ const hero=document.querySelector('.hero');
+ const companion=hero.querySelector('a[href="#companion"]');
+ const about=$('about-dialog');
+ assert.deepEqual([hero.querySelector('h2').textContent,companion.textContent,$('home-care-title').textContent,about.querySelector('h2').textContent],careCopy[language]);
+}
 const care=$('home-care'),detail=care.querySelector('.companion-detail'),careHeading=care.querySelector('h2');assert.ok(detail.querySelector('p').textContent.length>20);assert.ok(care.querySelector('a[href="#feel"]'));assert.equal(care.contains(connect),false);
 if(['care','care-view','companion','companion-view'].includes(hash)){assert.equal(document.activeElement,care);assert.equal($('home-view').hidden,false);}
 const music=$('music-card'),support=$('support-card');
@@ -52,7 +63,7 @@ const checkUtilities=()=>{
 if(!['music','context'].includes(hash))checkUtilities();
 
 for(const l of ['zh-CN','sv','en',lang]){
- $('language').value=l;$('language').dispatchEvent(new window.Event('change'));await settle();checkLabels(l);
+ $('language').value=l;$('language').dispatchEvent(new window.Event('change'));await settle();checkLabels(l);checkCareCopy(l);
  for(const route of ['home','settings','companion','companion-view','care-view','factors','device','preferences','baseline','care','tools','journal','rhythm','night','relax','feel','forest','safe-space','box-breathing','review','nature']){
   await navigate(route);
   const expected={factors:'settings',device:'settings',preferences:'settings',baseline:'settings',care:'home',companion:'home','care-view':'home','companion-view':'home',night:'rhythm'}[route]||route;visible(expected);checkLabels(l);checkUtilities();
@@ -69,7 +80,42 @@ for(const l of ['zh-CN','sv','en',lang]){
   }
  }
 }
+const caseSection = $('charging-case');
+const stateLabels = {
+ en: ['Settled', 'A little tired', 'A little tense'],
+ 'zh-CN': ['还好', '有点累', '有些紧'],
+ sv: ['Känns okej', 'Lite trött', 'Lite spänd']
+};
+const sampleNotes = {
+ en: 'These numbers are examples. They are never live readings.',
+ 'zh-CN': '这些数字只是示例，并非实时测量。',
+ sv: 'Siffrorna är exempel. De visar inga mätningar i realtid.'
+};
+const caseLink = document.querySelector('.case-jump');
+assert.equal(caseLink.getAttribute('href'), '#charging-case');
+assert.match(caseSection.querySelector('.case-figure img').src, /bunny-display-hero-v2\.webp$/);
+const family = caseSection.querySelector('details');
+assert.equal(family.open, false);
+assert.match(family.querySelector('img').src, /dream-habitats-v2\.webp$/);
+const bunnyAlts = new Set();
+for (const language of ['zh-CN', 'sv', 'en']) {
+ $('language').value = language;
+ $('language').dispatchEvent(new window.Event('change'));
+ await navigate('charging-case');
+ visible('home');
+ assert.equal(document.activeElement, caseSection);
+ assert.equal(document.querySelector('nav [aria-current=page]').dataset.view, 'home');
+ assert.deepEqual([...caseSection.querySelectorAll('.case-states li > span')].map(node => node.textContent), stateLabels[language]);
+ assert.equal(caseSection.querySelector('[data-case-text=sampleNote]').textContent, sampleNotes[language]);
+ bunnyAlts.add(caseSection.querySelector('.case-figure img').alt);
+ await navigate('settings');
+}
+assert.equal(bunnyAlts.size, 3);
+
 await navigate('home');
+document.querySelector('.pet-caption').click();
+await settle();assert.equal(location.hash,'#companion');assert.equal(document.activeElement,care);
+$('about').click();assert.equal($('about-dialog').open,true);$('about-dialog').close();
 document.querySelector('nav [data-view="nature"]').click();
 await settle();assert.equal(location.hash,'#nature');visible('nature');
 await navigate('settings');connect.click();assert.equal($('connect-dialog').open,true);$('connect-dialog').close();baseline.click();assert.equal($('baseline-dialog').open,true);$('baseline-dialog').close();
