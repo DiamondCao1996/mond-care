@@ -4,7 +4,7 @@ const caseCopy = {
     aboutAudience: 'MOND 是一只数字宠物。它为儿童、青少年、老人和神经多样性人群而设计。它想成为日常里一点温和的关怀，也带一点社会健康的心意。',
     fallTitle: '防摔关怀概念',
     fallSensor: 'MOND 芯片可以使用加速度传感器。它能感知动作的变化，例如突然的晃动。',
-    fallSupport: '对老人来说，这有望成为一项防摔关怀功能。',
+    fallSupport: '对老人来说，这可以支持一项防摔关怀功能。',
     fallLimits: '目前这还是一个概念。它不能诊断疾病，也不能保证避免每一次跌倒。',
     jump: '了解充电盒',
     title: '梦中栖居充电盒 · Dream Habitats',
